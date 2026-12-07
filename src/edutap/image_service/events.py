@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Protocol
 
 if TYPE_CHECKING:
-    from aiokafka import AIOKafkaProducer  # ty: ignore[unresolved-import]
+    from aiokafka import AIOKafkaProducer  # ty: ignore[import-not-found]
 
 
 @dataclass(frozen=True)
@@ -94,7 +94,7 @@ class KafkaPhotoEvents:
 
         """
         try:
-            from aiokafka import AIOKafkaProducer  # ty: ignore[unresolved-import]
+            from aiokafka import AIOKafkaProducer  # ty: ignore[import-not-found]
         except ImportError as exc:  # pragma: no cover - depends on the install
             raise RuntimeError(
                 "events are enabled but aiokafka is not installed; install the 'kafka' extra"
