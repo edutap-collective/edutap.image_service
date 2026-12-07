@@ -8,7 +8,7 @@ one transaction quietly becomes several.
 
 import importlib.resources
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from importlib.metadata import version
 
@@ -101,7 +101,7 @@ def create_app(
     database = database or DatabaseSettings()
 
     @asynccontextmanager
-    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         # THE HTTP SIDE OF OBSERVABILITY. The call at import configures the *process*
         # -- error reporting, the exporter, structured logging -- and knows nothing
         # about this application, so it produces no request spans by itself.
@@ -158,7 +158,7 @@ def create_app(
         )
 
         @asynccontextmanager
-        async def unit_of_work() -> AsyncIterator[tuple[AsyncSession, PhotoService]]:
+        async def unit_of_work() -> AsyncGenerator[tuple[AsyncSession, PhotoService]]:
             async with AsyncSession(engine, expire_on_commit=False) as session:
                 yield (
                     session,
