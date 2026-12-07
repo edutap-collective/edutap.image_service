@@ -26,7 +26,16 @@ dependencies = [
     # opentelemetry.instrumentation.asgi` -- but ONLY where
     # `OTEL_EXPORTER_OTLP_ENDPOINT` is set, which is a cluster and not a
     # developer's machine.
-    "edutap.observability_settings[fastapi]>=0.1.6,<0.2",
+    #
+    # 0.3 is the floor, and the upper bound is deliberate. 0.3.0 moves to
+    # sentry-sdk 3 and replaces `send_default_pii`/`include_local_variables`
+    # (removed in 3.0) with `data_collection`, every category off. 0.1.x required
+    # sentry-sdk>=2.67 without an upper bound, so the next resolve would have
+    # pulled sentry-sdk 3 under it and the service would have failed at startup.
+    # 0.2.0 also exports every structlog event as an OTel log record (telemetry on
+    # and an OTLP endpoint set; `EDUTAP_EXPORT_LOG_RECORDS=false` turns it off).
+    # Each minor changes what leaves the process, so the bound is raised by hand.
+    "edutap.observability_settings[fastapi]>=0.3,<0.4",
     "aioboto3>=13",
     "asyncpg>=0.29",
     # PEP 508 direct references: public but not published to a public index, pinned
