@@ -114,7 +114,7 @@ def rights_metadata(upload: bytes) -> dict[str, str]:
     """
     try:
         exif = Image.open(io.BytesIO(upload)).getexif()
-    except (UnidentifiedImageError, OSError):
+    except UnidentifiedImageError, OSError:
         return {}
     claims = {
         "copyright": exif.get(_COPYRIGHT),

@@ -13,7 +13,7 @@ at some deployments a vendor connector reading SQL directly.
 
 from datetime import UTC, datetime, timedelta
 from typing import Any
-from uuid import uuid4
+from uuid import uuid7
 
 import sqlalchemy as sa
 from edutap.db_definitions.public import metadata
@@ -395,7 +395,7 @@ class PhotoRepository:
     ) -> None:
         await self._session.execute(
             sa.insert(REVIEW).values(
-                review_id=uuid4(),
+                review_id=uuid7(),
                 person_uid=person_uid,
                 version=version,
                 occurred_at=_now(),

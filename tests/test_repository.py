@@ -67,6 +67,15 @@ async def test_a_submitted_version_starts_pending_and_leaves_a_trail(session):
     assert trail[0]["sha256"] == "a" * 64
 
 
+async def test_a_trail_entry_is_keyed_by_a_uuid7(session):
+    """Time-ordered keys, so consecutive entries sit next to each other in the index."""
+    await _submit(repo(session))
+    await session.commit()
+
+    entry = (await session.execute(sa.select(REVIEW))).mappings().one()
+    assert entry["review_id"].version == 7
+
+
 async def test_approving_writes_the_reference_into_every_view_of_the_person(session):
     """The photograph belongs to the person, not to one view of them.
 

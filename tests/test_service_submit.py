@@ -8,6 +8,7 @@ protocols; those have their own tests.
 
 import io
 from datetime import timedelta
+from uuid import UUID
 
 import pytest
 import sqlalchemy as sa
@@ -87,6 +88,23 @@ async def test_a_submission_stores_the_raw_and_every_variant_of_the_manifest(ses
     for variant in DEFAULT.variants:
         assert f"{UID}/photo/{result.version}/default/{variant.name}" in keys
     assert result.stored_objects == 1 + len(DEFAULT.variants)
+
+
+async def test_a_version_is_a_uuid7_and_sorts_by_upload_time(session):
+    """The schema promises an opaque, *sortable* upload generation.
+
+    UUIDv7 leads with a millisecond timestamp and the standard library keeps it
+    monotonic within a process, so a later upload sorts after an earlier one -- as
+    text too, which is how the version appears in the object path.
+    """
+    service, _, _ = build(session)
+    first = await service.submit(person_uid=UID, upload=_png())
+    second = await service.submit(person_uid=UID, upload=_png())
+    await session.commit()
+
+    assert UUID(first.version).version == 7
+    assert UUID(second.version).version == 7
+    assert first.version < second.version
 
 
 async def test_the_unmasked_variants_are_stored_as_jpeg_and_the_masked_one_as_png(session):
