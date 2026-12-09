@@ -14,7 +14,7 @@ import io
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Protocol
-from uuid import uuid4
+from uuid import uuid7
 
 from PIL import Image
 
@@ -158,7 +158,7 @@ class PhotoService:
         if previous is not None:
             await self._store.purge_version(person_uid, previous)
 
-        version = str(uuid4())
+        version = str(uuid7())
         stored = await self._store_version(person_uid, version, image.data, report.crop)
 
         await self._repository.add_draft(
